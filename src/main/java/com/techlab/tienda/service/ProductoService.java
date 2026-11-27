@@ -3,6 +3,7 @@ package com.techlab.tienda.service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.math.BigDecimal;
 
 import org.springframework.stereotype.Service;
 
@@ -101,8 +102,14 @@ public class ProductoService {
         return repository.findByStockLessThan(5);
     }
 
+    // GET /productos?nombre=*
     public List<Producto> buscarPorNombre(String texto){
         return repository.findByNombreContainingIgnoreCase(texto);
+    }
+
+    // GET /productos?min=*&max=*
+    public List<Producto> buscarPorPrecio(BigDecimal min, BigDecimal max) {
+        return repository.findByPrecioBetween(min, max);
     }
 
     // Comprueba que la categoria enviada exista en la base y la devuelve completa

@@ -1,6 +1,7 @@
 package com.techlab.tienda.controller;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -74,5 +75,11 @@ public class ProductoController {
     @GetMapping(params = "nombre")
     public ResponseEntity<List<Producto>> buscarPorNombre(@RequestParam String nombre){
         return ResponseEntity.ok(productoService.buscarPorNombre(nombre)); // 200
+    }
+
+    // BUSCAR POR PRECIO MIN MAX - GET /productos?min=*&max=*
+    @GetMapping(params = {"min", "max"})
+    public ResponseEntity<List<Producto>> buscarPorPrecio(@RequestParam BigDecimal min, @RequestParam BigDecimal max) {
+        return ResponseEntity.ok(productoService.buscarPorPrecio(min, max));
     }
 }

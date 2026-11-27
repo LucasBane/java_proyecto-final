@@ -1,6 +1,7 @@
 package com.techlab.tienda.repository;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 import com.techlab.tienda.model.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,4 +13,5 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
 
     List<Producto> findByNombreContainingIgnoreCase(String texto);
 
+    List<Producto> findByPrecioBetween(BigDecimal min, BigDecimal max);
 }
