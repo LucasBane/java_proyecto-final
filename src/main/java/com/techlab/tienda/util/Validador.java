@@ -1,7 +1,6 @@
 package com.techlab.tienda.util;
 
-import java.util.InputMismatchException;
-import java.util.Scanner;
+import java.math.BigDecimal;
 
 import com.techlab.tienda.model.Producto;
 
@@ -17,8 +16,12 @@ public class Validador {
         }
     }
 
-    public static void validarPrecios(double precio){
-        if (precio < 0){
+    public static void validarPrecios(BigDecimal precio){
+        if (precio == null) {
+            throw new IllegalArgumentException("El precio es obligatorio.");
+        }
+        // compareTo devuelve un número negativo si precio es menor que cero
+        if (precio.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("El precio no puede ser negativo.");
         }
     }
@@ -29,16 +32,10 @@ public class Validador {
         }
     }
 
-    public static void validarCategoria(String categoria){
-        if (categoria == null || categoria.isBlank()){
-            throw new IllegalArgumentException("La categoria no puede estar vacía.");
-        }
-    }
-
     public static void validarProducto(Producto producto){
         validarNombre(producto.getNombre());
         validarPrecios(producto.getPrecio());
         validarStock(producto.getStock());
-        validarCategoria(producto.getCategoria());
+        // validarCategoria(producto.getCategoria());
     }
 }

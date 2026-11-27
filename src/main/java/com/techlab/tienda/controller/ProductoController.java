@@ -27,11 +27,11 @@ public class ProductoController {
     public ProductoController(ProductoService productoService){
         this.productoService = productoService;
     }
-
+    // TODO: PATCH (cambiar solo un campo de un producto) Y Obtener por: atributo y valor
     // GET /productos -> devuelve la lista de productos
     @GetMapping
     public ResponseEntity<List<Producto>> listar(){
-        return ResponseEntity.ok(productoService.listarTodos());
+        return ResponseEntity.ok(productoService.listarTodos()); // 200
     }
 
     // GET /productos/{id} -> devuelve un unico producto
@@ -40,22 +40,27 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.obtenerPorId(id)); // siempre responde 200
     }
 
+    @GetMapping("/categoria/{categoria}") // TODO: no funciona, arreglar luego
+    public ResponseEntity<List<Producto>> listarPorCategoria(@PathVariable String categoria) {
+        return ResponseEntity.ok(productoService.listarPorCategoria(categoria)); // 200
+    }
+
     // POST /productos -> @RequestBody convierte el JSON del cuerpo en un producto.
     @PostMapping
     public ResponseEntity<Producto> crear(@RequestBody Producto p){
         Producto nuevo = productoService.guardar(p);
-        return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevo); // 201
     }
 
     @PutMapping("/{id}") // PUT /productos/{id} -> actualiza un producto existente
     public ResponseEntity<Producto> actualizar(@PathVariable int id, @RequestBody Producto datos){
-        return ResponseEntity.ok(productoService.actualizar(id, datos));
+        return ResponseEntity.ok(productoService.actualizar(id, datos)); // 200
     }
 
     @DeleteMapping("/{id}") // DELETE /productos/{id} -> elimina un producto existente
     public ResponseEntity<Void> eliminar(@PathVariable int id){
         productoService.eliminar(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.noContent().build(); // 204
     }
 
 }

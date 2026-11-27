@@ -1,40 +1,48 @@
 package com.techlab.tienda.model;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
+
+import java.math.BigDecimal;
+
 import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
-@Getter
-@Setter
 @NoArgsConstructor
-@AllArgsConstructor
-@ToString
 
-// LAS CLASES SON CONSIDERADAS COMO UN CONTRATO, ES DECIR, SE PROPONEN A CUMPLIR CON ALGO ACORDADO.
+@Entity
 public class Producto {
 
     // Atributos
-    private long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
     private String nombre;
-    private double precio;
+    private BigDecimal precio;
     private int stock;
-    private String categoria;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
 
     // Constructores
-    public Producto(String nombre, double precio, int stock, String categoria){
+    public Producto(String nombre, BigDecimal precio, int stock, Categoria categoria){
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
         this.categoria = categoria;
     }
 
+    // El constructor vacio (proporcionado por lombok) es requerido por JPA para crear los objetos al leer la base
+
     // Getters & Setters
-    public long getId(){
-        return this.id;
-    }
-    public void setId(long id){
+    public int getId(){ return this.id; }
+
+    public void setId(int id){
         this.id = id;
     }
 
@@ -45,10 +53,10 @@ public class Producto {
         this.nombre = nombre;
     }
 
-    public double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
-    public void setPrecio(double precio) {
+    public void setPrecio(BigDecimal precio) {
         this.precio = precio;
     }
 
@@ -59,8 +67,8 @@ public class Producto {
         this.stock = stock;
     }
 
-    public String getCategoria() {return categoria;}
-    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public Categoria getCategoria() {return categoria;}
+    public void setCategoria(Categoria categoria) { this.categoria = categoria; }
 
     // Mostrar
     public void print(){
@@ -68,11 +76,12 @@ public class Producto {
                 "; Nombre: " + nombre +
                 "; Precio: " + precio +
                 "; Stock: " + stock +
-                "; Categoria: " + categoria);
+                "; Categoria: " + ( (categoria != null) ? categoria.getNombre() : "sin categoría" ) );
     }
 
     @Override
     public String toString() {
+        String nombreCategoria = (categoria != null) ? categoria.getNombre() : "sin categoría";
         return "ID: " + id +
                 ", " + nombre +
                 ", $" + precio +

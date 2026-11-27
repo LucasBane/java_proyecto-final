@@ -8,14 +8,13 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @RestControllerAdvice // Marca la clase como asesora de todos los controladores. Intercepta las excepciones que estos no capturan y devuelve la respuesta como JSON o texto.
 public class GlobalExceptionHandler{
 
-    // Si algún método lanza ProductoNoEncontradoException, se
     @ExceptionHandler(ProductoNoEncontradoException.class)
     public ResponseEntity<String> manejarNoEncontrado(ProductoNoEncontradoException e){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());    // 404
     }
 
-    @ExceptionHandler (StockInsuficienteExpception.class)
-    public ResponseEntity<String> manejarStock(StockInsuficienteExpception e){
+    @ExceptionHandler (StockInsuficienteException.class)
+    public ResponseEntity<String> manejarStock(StockInsuficienteException e){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
     }
 }
