@@ -40,7 +40,7 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.obtenerPorId(id)); // siempre responde 200
     }
 
-    @GetMapping("/categoria/{categoria}") // TODO: no funciona, arreglar luego
+    @GetMapping("/categoria/{categoria}")
     public ResponseEntity<List<Producto>> listarPorCategoria(@PathVariable String categoria) {
         return ResponseEntity.ok(productoService.listarPorCategoria(categoria)); // 200
     }
