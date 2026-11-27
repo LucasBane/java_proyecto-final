@@ -9,4 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface ProductoRepository extends JpaRepository<Producto, Integer> {
 
     List<Producto> findByStockLessThan(int stock);
+
+    List<Producto> findByNombreContainingIgnoreCase(String texto);
+
 }

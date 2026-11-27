@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
 
@@ -63,9 +64,15 @@ public class ProductoController {
         return ResponseEntity.noContent().build(); // 204
     }
 
-    // STOCK BAJO
+    // STOCK BAJO - GET /productos/stock-bajo
     @GetMapping("/stock-bajo")
     public ResponseEntity<List<Producto>> stockBajo() {
-        return ResponseEntity.ok(productoService.listarStockBajo());
+        return ResponseEntity.ok(productoService.listarStockBajo());  // 200
+    }
+
+    // BUSCAR POR NOMBRE - GET /productos?nombre=
+    @GetMapping(params = "nombre")
+    public ResponseEntity<List<Producto>> buscarPorNombre(@RequestParam String nombre){
+        return ResponseEntity.ok(productoService.buscarPorNombre(nombre)); // 200
     }
 }

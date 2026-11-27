@@ -101,6 +101,10 @@ public class ProductoService {
         return repository.findByStockLessThan(5);
     }
 
+    public List<Producto> buscarPorNombre(String texto){
+        return repository.findByNombreContainingIgnoreCase(texto);
+    }
+
     // Comprueba que la categoria enviada exista en la base y la devuelve completa
     private Categoria obtenerCategoria(Producto p){
         if (p.getCategoria() == null) {
