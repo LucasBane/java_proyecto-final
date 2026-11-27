@@ -18,4 +18,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     List<Producto> findAllByOrderByPrecioDesc();
 
     List<Producto> findByCategoriaNombre(String nombre);
+
+    List<Producto> findByCategoriaId(int categoriaId);
 }

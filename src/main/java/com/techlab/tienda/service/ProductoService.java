@@ -83,10 +83,6 @@ public class ProductoService {
     }
 
     // GET /productos/categoria/{categoria}
-    //TODO: Ver paso 16 para ver el metodo final
-    // GET /productos/categoria/{categoria}
-    // Versión temporal: recorre los productos de la base.
-    // En el paso 16 se reemplaza por una consulta que filtra en la base.
     public List<Producto> listarPorCategoria(String categoria) {
         return repository.findByCategoriaNombre(categoria);
     }
@@ -109,6 +105,11 @@ public class ProductoService {
     // GET /productos?orden=precio
     public List<Producto> listarPorPrecioDescendente() {
         return repository.findAllByOrderByPrecioDesc();
+    }
+
+    // GET /categorias/{id}/productos
+    public List<Producto> listarPorCategoriaId(int id) {
+        return repository.findByCategoriaId(id);
     }
 
     // Comprueba que la categoria enviada exista en la base y la devuelve completa
