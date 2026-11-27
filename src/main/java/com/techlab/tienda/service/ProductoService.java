@@ -115,6 +115,15 @@ public class ProductoService {
         return repository.findByCategoriaId(id);
     }
 
+    // GET /producto/valor-inventario
+    public BigDecimal calcularValorInventario() {
+        BigDecimal valor = repository.calcularValorInventario();
+        if (valor == null){
+            return BigDecimal.ZERO;
+        }
+        return valor;
+    }
+
     // Comprueba que la categoria enviada exista en la base y la devuelve completa
     private Categoria obtenerCategoria(Producto p){
         if (p.getCategoria() == null) {
@@ -127,7 +136,6 @@ public class ProductoService {
         }
         return resultado.get();
     }
-
 
     // Lanza ProductoDuplicadoException si ya existe un producto con ese nombre
     private void validarNombreUnico(String nombre) {

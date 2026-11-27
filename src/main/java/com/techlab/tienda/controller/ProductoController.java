@@ -92,4 +92,10 @@ public class ProductoController {
         }
         return ResponseEntity.ok(productoService.listarPorPrecioDescendente());
     }
+
+    // GET /productos/valor-inventario
+    @GetMapping("/valor-inventario")
+    public ResponseEntity<BigDecimal> valorInventario(){
+        return ResponseEntity.ok(productoService.calcularValorInventario());
+    }
 }

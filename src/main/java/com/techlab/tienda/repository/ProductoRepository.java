@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 
 import com.techlab.tienda.model.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 // Es una interfaz vacia. Al extender JpaRepository hereda los métodos para consultar, guardar y eliminar productos.
 public interface ProductoRepository extends JpaRepository<Producto, Integer> {
@@ -23,4 +24,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     List<Producto> findByCategoriaId(int categoriaId);
 
     boolean existsByNombreIgnoreCase(String nombre);
+
+    // La consulta de @Query esta escrita en JPQL (Java Persistence Query Language)
+    @Query("SELECT SUM(p.precio * p.stock) FROM Producto p")
+    BigDecimal calcularValorInventario();
 }
