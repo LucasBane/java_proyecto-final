@@ -16,4 +16,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     List<Producto> findByPrecioBetween(BigDecimal min, BigDecimal max);
 
     List<Producto> findAllByOrderByPrecioDesc();
+
+    List<Producto> findByCategoriaNombre(String nombre);
 }

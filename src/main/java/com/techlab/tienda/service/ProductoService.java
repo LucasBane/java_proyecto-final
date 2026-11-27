@@ -88,13 +88,7 @@ public class ProductoService {
     // Versión temporal: recorre los productos de la base.
     // En el paso 16 se reemplaza por una consulta que filtra en la base.
     public List<Producto> listarPorCategoria(String categoria) {
-        List<Producto> resultado = new ArrayList<>();
-        for (Producto p : repository.findAll()) {
-            if (p.getCategoria().getNombre().equalsIgnoreCase(categoria)) {
-                resultado.add(p);
-            }
-        }
-        return resultado;
+        return repository.findByCategoriaNombre(categoria);
     }
 
     // GET /productos/stock-bajo (menos de 5 unidades)

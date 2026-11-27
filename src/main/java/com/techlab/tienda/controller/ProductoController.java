@@ -42,6 +42,7 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.obtenerPorId(id)); // siempre responde 200
     }
 
+    // BUSCA PRODUCTOS POR CATEGORIA - GET /productos/categoria/*
     @GetMapping("/categoria/{categoria}")
     public ResponseEntity<List<Producto>> listarPorCategoria(@PathVariable String categoria) {
         return ResponseEntity.ok(productoService.listarPorCategoria(categoria)); // 200
