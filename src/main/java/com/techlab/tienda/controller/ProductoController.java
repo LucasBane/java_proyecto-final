@@ -1,0 +1,61 @@
+package com.techlab.tienda.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+
+import com.techlab.tienda.service.ProductoService;
+import com.techlab.tienda.model.Producto;
+
+// Responde a toda las peticiones http
+@RestController
+@RequestMapping ("/productos") // prefijo común para todas las rutas de este controlador
+public class ProductoController {
+
+    private final ProductoService productoService;
+
+    // Inyeccion por constructor. Con un único constructor
+    public ProductoController(ProductoService productoService){
+        this.productoService = productoService;
+    }
+
+    // GET /productos -> devuelve la lista de productos
+    @GetMapping
+    public ResponseEntity<List<Producto>> listar(){
+        return ResponseEntity.ok(productoService.listarTodos());
+    }
+
+    // GET /productos/{id} -> devuelve un unico producto
+    @GetMapping("/{id}")
+    public ResponseEntity<Producto> obtener(@PathVariable int id){
+        return ResponseEntity.ok(productoService.obtenerPorId(id)); // siempre responde 200
+    }
+
+    // POST /productos -> @RequestBody convierte el JSON del cuerpo en un producto.
+    @PostMapping
+    public ResponseEntity<Producto> crear(@RequestBody Producto p){
+        Producto nuevo = productoService.guardar(p);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
+    }
+
+    @PutMapping("/{id}") // PUT /productos/{id} -> actualiza un producto existente
+    public ResponseEntity<Producto> actualizar(@PathVariable int id, @RequestBody Producto datos){
+        return ResponseEntity.ok(productoService.actualizar(id, datos));
+    }
+
+    @DeleteMapping("/{id}") // DELETE /productos/{id} -> elimina un producto existente
+    public ResponseEntity<Void> eliminar(@PathVariable int id){
+        productoService.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}
