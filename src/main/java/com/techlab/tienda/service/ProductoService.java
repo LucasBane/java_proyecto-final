@@ -96,6 +96,11 @@ public class ProductoService {
         return resultado;
     }
 
+    // GET /productos/stock-bajo (menos de 5 unidades)
+    public List<Producto> listarStockBajo() {
+        return repository.findByStockLessThan(5);
+    }
+
     // Comprueba que la categoria enviada exista en la base y la devuelve completa
     private Categoria obtenerCategoria(Producto p){
         if (p.getCategoria() == null) {

@@ -63,4 +63,9 @@ public class ProductoController {
         return ResponseEntity.noContent().build(); // 204
     }
 
+    // STOCK BAJO
+    @GetMapping("/stock-bajo")
+    public ResponseEntity<List<Producto>> stockBajo() {
+        return ResponseEntity.ok(productoService.listarStockBajo());
+    }
 }
