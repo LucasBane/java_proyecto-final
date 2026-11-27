@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
 
+import com.techlab.tienda.dto.ProductoConCategoria;
 import com.techlab.tienda.service.ProductoService;
 import com.techlab.tienda.model.Producto;
 
@@ -97,5 +98,11 @@ public class ProductoController {
     @GetMapping("/valor-inventario")
     public ResponseEntity<BigDecimal> valorInventario(){
         return ResponseEntity.ok(productoService.calcularValorInventario());
+    }
+
+    // GET /productos/con-categoria
+    @GetMapping("/con-categoria")
+    public ResponseEntity<List<ProductoConCategoria>> listarConCategoria() {
+        return ResponseEntity.ok(productoService.listarConCategoria());
     }
 }

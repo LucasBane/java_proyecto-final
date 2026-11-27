@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import com.techlab.tienda.model.Producto;
 import com.techlab.tienda.model.Categoria;
 import com.techlab.tienda.util.Validador;
+import com.techlab.tienda.dto.ProductoConCategoria;
 import com.techlab.tienda.exception.ProductoNoEncontradoException;
 import com.techlab.tienda.exception.ProductoDuplicadoException;
 import com.techlab.tienda.repository.ProductoRepository;
@@ -124,6 +125,12 @@ public class ProductoService {
         return valor;
     }
 
+    // GET /productos/con-categoria
+    public List<ProductoConCategoria> listarConCategoria() {
+        return repository.listarConCategoria();
+    }
+
+    /// METODOS AUXILIARES
     // Comprueba que la categoria enviada exista en la base y la devuelve completa
     private Categoria obtenerCategoria(Producto p){
         if (p.getCategoria() == null) {

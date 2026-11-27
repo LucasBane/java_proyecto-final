@@ -4,6 +4,7 @@ import java.util.List;
 import java.math.BigDecimal;
 
 import com.techlab.tienda.model.Producto;
+import com.techlab.tienda.dto.ProductoConCategoria;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -28,4 +29,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     // La consulta de @Query esta escrita en JPQL (Java Persistence Query Language)
     @Query("SELECT SUM(p.precio * p.stock) FROM Producto p")
     BigDecimal calcularValorInventario();
+
+    // En JPQL, new construye un objeto del DTO por cada fila.
+    @Query("SELECT new com.techlab.tienda.dto.ProductoConCategoria(p.id, p.nombre, p.precio, p.stock, c.nombre) "+ "FROM Producto p JOIN p.categoria c")
+    List<ProductoConCategoria> listarConCategoria();
 }
