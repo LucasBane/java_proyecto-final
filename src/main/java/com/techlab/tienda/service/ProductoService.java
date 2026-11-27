@@ -112,6 +112,11 @@ public class ProductoService {
         return repository.findByPrecioBetween(min, max);
     }
 
+    // GET /productos?orden=precio
+    public List<Producto> listarPorPrecioDescendente() {
+        return repository.findAllByOrderByPrecioDesc();
+    }
+
     // Comprueba que la categoria enviada exista en la base y la devuelve completa
     private Categoria obtenerCategoria(Producto p){
         if (p.getCategoria() == null) {

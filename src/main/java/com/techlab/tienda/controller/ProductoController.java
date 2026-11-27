@@ -82,4 +82,13 @@ public class ProductoController {
     public ResponseEntity<List<Producto>> buscarPorPrecio(@RequestParam BigDecimal min, @RequestParam BigDecimal max) {
         return ResponseEntity.ok(productoService.buscarPorPrecio(min, max));
     }
+
+    // ORDENAR POR PRECIO - GET /productos?orden=precio
+    @GetMapping(params= "orden")
+    public ResponseEntity<List<Producto>> listaOrdenados(@RequestParam String orden) {
+        if (!orden.equals("precio")) {
+            throw new IllegalArgumentException("Orden no soportado: " + orden);
+        }
+        return ResponseEntity.ok(productoService.listarPorPrecioDescendente());
+    }
 }
