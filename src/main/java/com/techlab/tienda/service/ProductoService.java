@@ -7,10 +7,12 @@ import java.math.BigDecimal;
 
 import org.springframework.stereotype.Service;
 
+
 import com.techlab.tienda.model.Producto;
 import com.techlab.tienda.model.Categoria;
 import com.techlab.tienda.util.Validador;
 import com.techlab.tienda.exception.ProductoNoEncontradoException;
+import com.techlab.tienda.exception.ProductoDuplicadoException;
 import com.techlab.tienda.repository.ProductoRepository;
 import com.techlab.tienda.repository.CategoriaRepository;
 
@@ -34,6 +36,7 @@ public class ProductoService {
     // POST /productos
     public Producto guardar(Producto p){
         Validador.validarProducto(p);
+        validarNombreUnico(p.getNombre());
 
         // El id lo asigna la base: se ignora el que envie el cliente
         // Con id 0, save() hace un INSERT
@@ -123,5 +126,13 @@ public class ProductoService {
             throw new IllegalArgumentException("No existe la categoria con id " + idCategoria);
         }
         return resultado.get();
+    }
+
+
+    // Lanza ProductoDuplicadoException si ya existe un producto con ese nombre
+    private void validarNombreUnico(String nombre) {
+        if (repository.existsByNombreIgnoreCase(nombre)) {
+            throw new ProductoDuplicadoException("Ya existe un producto con el nombre: " + nombre);
+        }
     }
 }

@@ -20,9 +20,13 @@ public class GlobalExceptionHandler{
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage()); // 400
     }
 
-
     @ExceptionHandler (IllegalArgumentException.class)
     public ResponseEntity<String> manejarArgumentoInvalido(IllegalArgumentException e){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage()); // 400
+    }
+
+    @ExceptionHandler (ProductoDuplicadoException.class)
+    public ResponseEntity<String> manejarDuplicado(ProductoDuplicadoException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
     }
 }
