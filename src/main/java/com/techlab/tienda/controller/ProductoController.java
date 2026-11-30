@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
 
+// import org.springframework.web.bind.annotation.CrossOrigin;
+
 import com.techlab.tienda.dto.ProductoConCategoria;
 import com.techlab.tienda.service.ProductoService;
 import com.techlab.tienda.model.Producto;
@@ -22,6 +24,7 @@ import com.techlab.tienda.model.Producto;
 // Responde a toda las peticiones http
 @RestController
 @RequestMapping ("/productos") // prefijo común para todas las rutas de este controlador
+// @CrossOrigin(origins = "http://127.0.0.1:") // No se utiliza dado a que no se emplea un front-end hasta el momento
 public class ProductoController {
 
     private final ProductoService productoService;

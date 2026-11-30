@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 
 import org.springframework.stereotype.Service;
 
-
 import com.techlab.tienda.model.Producto;
 import com.techlab.tienda.model.Categoria;
 import com.techlab.tienda.util.Validador;
@@ -69,6 +68,8 @@ public class ProductoService {
 
         // Validamos los datos antes de modificar.
         Validador.validarProducto(nuevoProducto);
+
+        validarNombreUnico(nuevoProducto.getNombre())
 
         // Finalmente actualizamos los datos del producto.
         p.setNombre(nuevoProducto.getNombre());
